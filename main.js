@@ -77,18 +77,60 @@
   // ── CONTACT FORM SUBMIT ────────────────────────────────────
   const form = document.getElementById("contact-form-el");
   if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      let msg = form.querySelector(".form-success");
+    const submitBtn = form.querySelector("button[type='submit']");
+    const defaultSubmitText = submitBtn ? submitBtn.textContent : "";
+
+    function setFormStatus(type, text) {
+      let msg = form.querySelector(".form-status");
       if (!msg) {
         msg = document.createElement("p");
-        msg.className = "form-success";
-        msg.textContent = "✓ Message sent! We'll be in touch shortly.";
+        msg.className = "form-status";
+        msg.setAttribute("role", "status");
+        msg.setAttribute("aria-live", "polite");
         form.appendChild(msg);
       }
-      msg.style.display = "block";
-      form.reset();
-      setTimeout(() => { msg.style.display = "none"; }, 5000);
+      msg.className = `form-status form-${type}`;
+      msg.textContent = text;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+
+      try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(result.message || "Could not send your message right now.");
+        }
+
+        setFormStatus("success", result.message || "Message sent! We'll be in touch shortly.");
+        form.reset();
+        setTimeout(() => {
+          const msg = form.querySelector(".form-status");
+          if (msg) msg.className = "form-status";
+        }, 6000);
+      } catch (error) {
+        setFormStatus("error", error.message || "Something went wrong. Please try again.");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultSubmitText;
+        }
+      }
     });
   }
 
@@ -239,6 +281,47 @@
     lm.innerHTML = `View Service <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
     imgWrap.appendChild(lm);
   });
+
+  // CLIENT LOGO REVEAL + SUBTLE HOVER TILT
+  const clientCards = document.querySelectorAll(".client-card");
+  if (clientCards.length) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      clientCards.forEach((card) => card.classList.add("is-visible"));
+    } else {
+      const clientObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            clientObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -30px 0px" });
+
+      clientCards.forEach((card, index) => {
+        card.style.setProperty("--client-delay", `${index * 70}ms`);
+        clientObserver.observe(card);
+      });
+    }
+
+    if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {
+      clientCards.forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          card.style.setProperty("--client-tilt-x", `${(-y * 4).toFixed(2)}deg`);
+          card.style.setProperty("--client-tilt-y", `${(x * 4).toFixed(2)}deg`);
+        });
+
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--client-tilt-x", "0deg");
+          card.style.setProperty("--client-tilt-y", "0deg");
+        });
+      });
+    }
+  }
 
 })();
 
