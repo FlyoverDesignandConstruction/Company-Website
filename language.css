@@ -1,0 +1,51 @@
+.language-switch-floating {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid #e5e9f2;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(12px);
+}
+.language-option {
+  padding: 0.38rem 0.62rem;
+  border-radius: 9999px;
+  color: #464a5e;
+  font: 700 0.72rem/1.4 "Inter", sans-serif;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.language-option:hover { color: #1a4a9e; }
+.language-option.is-active {
+  color: #1a4a9e;
+  background: #f0f5ff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.language-option:focus-visible {
+  outline: 2px solid #2563d6;
+  outline-offset: 2px;
+}
+html[lang="my"] body {
+  font-family: "W49 font", "Pyidaungsu", "W49 font";
+  line-height: 1.9;
+}
+html[lang="my"] h1,
+html[lang="my"] h2,
+html[lang="my"] h3,
+html[lang="my"] h4,
+html[lang="my"] .section-title,
+html[lang="my"] .project-title,
+html[lang="my"] .card-title-lg,
+html[lang="my"] .card-title-sm {
+  font-family: "W49 font", "Pyidaungsu", "W49 font";
+  letter-spacing: 0;
+}
+@media (max-width: 480px) {
+  .language-switch-floating { top: 0.65rem; right: 0.65rem; }
+}
