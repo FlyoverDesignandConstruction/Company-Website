@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio of featured projects by Flyover Design & Construction Co., Ltd. — commercial, residential, renovation, interior, and apartment projects across Myanmar." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,600;1,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
 
   <style>
     /* ── RESET & BASE ──────────────────────────────────── */
@@ -58,7 +58,8 @@
 
     /* ── TYPOGRAPHY ───────────────────────────────────── */
     h1, h2, h3, h4 {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "Montserrat", "Noto Sans Myanmar", system-ui, sans-serif;
+      font-weight: 700;
       line-height: 1.15;
     }
     .section-title {
@@ -252,7 +253,8 @@
       box-shadow: 0 4px 12px rgba(0,113,188,0.4);
     }
     .project-title {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "Montserrat", "Noto Sans Myanmar", system-ui, sans-serif;
+      font-weight: 700;
       font-weight: 700;
       color: #fff;
       font-size: 1.125rem;
@@ -285,6 +287,7 @@
       .project-title { font-size: 1rem; }
     }
   </style>
+  <link rel="stylesheet" href="fonts/montserrat.css" />
 </head>
 <body>
 
@@ -301,12 +304,12 @@
 
       <!-- Filter Buttons -->
       <div class="filter-row" id="project-filters">
-        <button class="filter-btn active" data-filter="All">All</button>
-        <button class="filter-btn" data-filter="Commercial">Commercial</button>
-        <button class="filter-btn" data-filter="Residential">Residential</button>
-        <button class="filter-btn" data-filter="Renovation">Renovation</button>
-        <button class="filter-btn" data-filter="Interior">Interior</button>
-        <button class="filter-btn" data-filter="Apartment">Apartment</button>
+        <button type="button" aria-pressed="true" class="filter-btn active" data-filter="All">All</button>
+        <button type="button" aria-pressed="false" class="filter-btn" data-filter="Commercial">Commercial</button>
+        <button type="button" aria-pressed="false" class="filter-btn" data-filter="Residential">Residential</button>
+        <button type="button" aria-pressed="false" class="filter-btn" data-filter="Renovation">Renovation</button>
+        <button type="button" aria-pressed="false" class="filter-btn" data-filter="Interior">Interior</button>
+        <button type="button" aria-pressed="false" class="filter-btn" data-filter="Apartment">Apartment</button>
       </div>
 
       <!-- Project Grid -->
@@ -375,8 +378,10 @@
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           const filter = btn.getAttribute("data-filter");
-          filterBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
+          filterBtns.forEach((b) => {
+            b.classList.toggle("active", b === btn);
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
 
           projectCards.forEach((card) => {
             const tag  = card.getAttribute("data-tag");
