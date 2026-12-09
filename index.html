@@ -11,8 +11,10 @@
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,600;1,700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="fonts/montserrat.css" />
+  <link rel="stylesheet" href="fonts/pyidaungsu.css" />
 </head>
 <body>
 
@@ -36,7 +38,7 @@
         <button class="language-option" type="button" data-language="my" aria-pressed="false">မြန်မာ</button>
       </div>
      <a href="#contact" class="btn btn-accent btn-sm">Get a Quote</a>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu" aria-controls="main-nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -321,12 +323,12 @@
           <p class="section-desc">From residential homes to large commercial towers, our portfolio showcases our commitment to quality and innovation across Myanmar.</p>
         </div>
         <div class="filter-row" id="project-filters">
-          <button class="filter-btn active" data-filter="All">All</button>
-          <button class="filter-btn" data-filter="Commercial">Commercial</button>
-          <button class="filter-btn" data-filter="Residential">Residential</button>
-          <button class="filter-btn" data-filter="Renovation">Renovation</button>
-          <button class="filter-btn" data-filter="Interior">Interior</button>
-          <button class="filter-btn" data-filter="Apartment">Apartment</button>
+          <button type="button" aria-pressed="true" class="filter-btn active" data-filter="All">All</button>
+          <button type="button" aria-pressed="false" class="filter-btn" data-filter="Commercial">Commercial</button>
+          <button type="button" aria-pressed="false" class="filter-btn" data-filter="Residential">Residential</button>
+          <button type="button" aria-pressed="false" class="filter-btn" data-filter="Renovation">Renovation</button>
+          <button type="button" aria-pressed="false" class="filter-btn" data-filter="Interior">Interior</button>
+          <button type="button" aria-pressed="false" class="filter-btn" data-filter="Apartment">Apartment</button>
         </div>
         <div class="grid grid-3 gap-md" id="projects-grid">
           <div class="project-card" data-tag="Commercial">
@@ -696,21 +698,21 @@
             <form class="contact-form" id="contact-form-el">
               <div class="form-row">
                 <div class="form-field">
-                  <label class="form-label">Full Name *</label>
-                  <input required type="text" name="name" autocomplete="name" placeholder="Your full name" class="form-input" />
+                  <label for="contact-name" class="form-label">Full Name *</label>
+                  <input required type="text" id="contact-name" name="name" autocomplete="name" placeholder="Your full name" class="form-input" />
                 </div>
                 <div class="form-field">
-                  <label class="form-label">Email *</label>
-                  <input required type="email" name="email" autocomplete="email" placeholder="your@email.com" class="form-input" />
+                  <label for="contact-email" class="form-label">Email *</label>
+                  <input required type="email" id="contact-email" name="email" autocomplete="email" placeholder="your@email.com" class="form-input" />
                 </div>
               </div>
               <div class="form-field">
-                <label class="form-label">Phone Number</label>
-                <input type="tel" name="phone" autocomplete="tel" placeholder="09 XXX XXX XXX" class="form-input" />
+                <label for="contact-phone" class="form-label">Phone Number</label>
+                <input type="tel" id="contact-phone" name="phone" autocomplete="tel" placeholder="09 XXX XXX XXX" class="form-input" />
               </div>
               <div class="form-field">
-                <label class="form-label">Service Interested In</label>
-                <select class="form-input" name="service">
+                <label for="contact-service" class="form-label">Service Interested In</label>
+                <select class="form-input" id="contact-service" name="service">
                   <option value="">Select a service</option>
                   <option>Architectural Design</option>
                   <option>Construction Works</option>
@@ -724,8 +726,8 @@
                 </select>
               </div>
               <div class="form-field">
-                <label class="form-label">Message *</label>
-                <textarea required rows="4" maxlength="1000" name="message" placeholder="Tell us about your project..." class="form-input form-textarea"></textarea>
+                <label for="contact-message" class="form-label">Message *</label>
+                <textarea required rows="4" maxlength="1000" id="contact-message" name="message" placeholder="Tell us about your project..." class="form-input form-textarea"></textarea>
               </div>
               <button type="submit" class="btn btn-primary btn-full">Send Message</button>
             </form>
@@ -803,7 +805,7 @@
   </div>
 
    <!-- ARTICLE MODAL -->
-  <div class="article-modal-overlay" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="article-modal-overlay" id="articleModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
     <div class="article-modal-panel">
       <div class="modal-img-wrap">
         <img id="modalImg" src="" alt="" />
