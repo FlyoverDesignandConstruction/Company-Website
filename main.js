@@ -25,12 +25,32 @@
   const mainNav    = document.getElementById("main-nav");
 
   if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", () => {
-      mainNav.classList.toggle("open");
-    });
+    const setMenu = (open) => {
+      mainNav.classList.toggle("open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+    };
+    menuToggle.addEventListener("click", () => setMenu(!mainNav.classList.contains("open")));
     mainNav.querySelectorAll(".nav-link").forEach((link) => {
-      link.addEventListener("click", () => mainNav.classList.remove("open"));
+      link.addEventListener("click", () => {
+        if (!mainNav.classList.contains("open")) return;
+        setMenu(false);
+        const target = document.getElementById(link.hash.slice(1));
+        if (target) {
+          target.tabIndex = -1;
+          target.focus({ preventScroll: true });
+        }
+      });
     });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mainNav.classList.contains("open")) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!header.contains(event.target)) setMenu(false);
+    });
+    window.matchMedia("(max-width: 768px)").addEventListener("change", () => setMenu(false));
   }
 
   // ── PROJECT FILTER ─────────────────────────────────────────
@@ -40,8 +60,10 @@
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const filter = btn.getAttribute("data-filter");
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      filterBtns.forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
 
       projectCards.forEach((card) => {
         const tag = card.getAttribute("data-tag");
@@ -69,7 +91,8 @@
         e.preventDefault();
         const headerH   = header ? header.offsetHeight : 80;
         const targetPos = target.getBoundingClientRect().top + window.scrollY - headerH;
-        window.scrollTo({ top: targetPos, behavior: "smooth" });
+        if (window.location.hash !== this.hash) history.pushState(null, "", this.hash);
+        window.scrollTo({ top: targetPos, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       }
     });
   });
@@ -138,7 +161,13 @@
   const heroBg    = document.querySelector(".hero .hero-bg");
   const missionBg = document.querySelector(".mission-section .mission-bg");
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function parallax() {
+    if (reducedMotion.matches) {
+      if (heroBg) heroBg.style.transform = "";
+      if (missionBg) missionBg.style.transform = "";
+      return;
+    }
     const sy = window.scrollY;
     if (heroBg) {
       heroBg.style.transform = `translateY(${sy * 0.28}px)`;
@@ -150,6 +179,7 @@
     }
   }
   window.addEventListener("scroll", parallax, { passive: true });
+  reducedMotion.addEventListener("change", parallax);
   parallax();
 
   // ── COUNT-UP ANIMATION ─────────────────────────────────────
@@ -580,7 +610,8 @@ if (grid) {
   const modalCtaBtn  = document.getElementById('modalCtaBtn');
   const copyLinkBtn  = document.getElementById('modalCopyLink');
 
-  function openArticleModal(id) {
+  let articleOpener;
+  function openArticleModal(id, opener) {
     const post = allArticles.find(a => a.id === id);
     if (!post) return;
     const bg = categoryColors[post.category] || categoryColors['Company News'];
@@ -595,7 +626,9 @@ if (grid) {
     modalAuthor.textContent    = post.author;
     modalArticle.innerHTML     = post.content;
 
+    articleOpener = opener;
     overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
     overlay.querySelector('.modal-body').scrollTop = 0;
     modalClose.focus();
@@ -603,6 +636,8 @@ if (grid) {
 
   function closeArticleModal() {
     overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    articleOpener?.focus({ preventScroll: true });
     document.body.classList.remove('modal-open');
   }
 
@@ -613,7 +648,7 @@ if (grid) {
       const btn = e.target.closest('[data-id]');
       if (btn) {
         e.preventDefault();
-        openArticleModal(Number(btn.dataset.id));
+        openArticleModal(Number(btn.dataset.id), btn);
       }
     });
   }
@@ -623,7 +658,7 @@ if (grid) {
   if (gridEl) {
     gridEl.addEventListener('click', function (e) {
       const btn = e.target.closest('[data-id]');
-      if (btn) openArticleModal(Number(btn.dataset.id));
+      if (btn) openArticleModal(Number(btn.dataset.id), btn);
     });
   }
 
