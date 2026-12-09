@@ -1,0 +1,8 @@
+@font-face {
+  font-family: "Pyidaungsu Headings";
+  src: url("./pyidaungsu-2.5.3-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+1000-109F,U+200C-200D,U+25CC,U+A9E0-A9FF,U+AA60-AA7F;
+}
