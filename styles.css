@@ -1163,11 +1163,6 @@ body.modal-open { overflow: hidden; }
   margin-bottom: 1rem;
 }
 
-.read-time {
-  font-size: 0.75rem;
-  color: var(--fg-400);
-}
-
 .card-title-lg {
   font-family: "Montserrat", "Noto Sans Myanmar", system-ui, sans-serif;
   font-weight: 700;
