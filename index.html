@@ -15,6 +15,15 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="./montserrat.css" />
   <link rel="stylesheet" href="./pyidaungsu.css" />
+  <style>
+    #quotation-request { align-self: start; scroll-margin-top: 7rem; }
+    #quotation-request .quote-icon { margin-bottom: 1rem; }
+    #quotation-request .quote-hint { margin: .75rem 0 0; text-align: center; }
+    #quotation-request .quote-my { display: none; }
+    html[lang="my"] #quotation-request .quote-en { display: none; }
+    html[lang="my"] #quotation-request .quote-my { display: inline; }
+    @media (max-width: 600px) { #quotation-request { padding: 1.4rem; } }
+  </style>
 </head>
 <body>
 
@@ -37,7 +46,7 @@
         <button class="language-option is-active" type="button" data-language="en" aria-pressed="true">EN</button>
         <button class="language-option" type="button" data-language="my" aria-pressed="false">မြန်မာ</button>
       </div>
-     <a href="#contact" class="btn btn-accent btn-sm">Get a Quote</a>
+     <a href="#quotation-request" class="btn btn-accent btn-sm">Get a Quote</a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu" aria-controls="main-nav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -616,7 +625,7 @@
         <p class="body-text light center mb-lg">
           Get in touch with Flyover Design &amp; Construction today and let's turn your vision into stunning reality. Your dreams are meant to come true.
         </p>
-        <a href="#contact-form" class="btn btn-accent btn-shimmer btn-pill btn-lg">
+        <a href="#quotation-request" class="btn btn-accent btn-shimmer btn-pill btn-lg">
           <span class="btn-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
           </span>
@@ -692,46 +701,18 @@
               >Open in Google Maps</a>
             </div>
           </div>
-          <div id="contact-form" class="contact-form-wrap">
-            <h3 class="contact-heading">Send Us a Message</h3>
-            <p class="form-sub">For any inquiries, questions, or commendations — we'd love to hear from you.</p>
-            <form class="contact-form" id="contact-form-el">
-              <div class="form-row">
-                <div class="form-field">
-                  <label for="contact-name" class="form-label">Full Name *</label>
-                  <input required type="text" id="contact-name" name="name" autocomplete="name" placeholder="Your full name" class="form-input" />
-                </div>
-                <div class="form-field">
-                  <label for="contact-email" class="form-label">Email *</label>
-                  <input required type="email" id="contact-email" name="email" autocomplete="email" placeholder="your@email.com" class="form-input" />
-                </div>
-              </div>
-              <div class="form-field">
-                <label for="contact-phone" class="form-label">Phone Number</label>
-                <input type="tel" id="contact-phone" name="phone" autocomplete="tel" placeholder="09 XXX XXX XXX" class="form-input" />
-              </div>
-              <div class="form-field">
-                <label for="contact-service" class="form-label">Service Interested In</label>
-                <select class="form-input" id="contact-service" name="service">
-                  <option value="">Select a service</option>
-                  <option>Architectural Design</option>
-                  <option>Construction Works</option>
-                  <option>Interior Design</option>
-                  <option>Renovation</option>
-                  <option>Road and Bridge Construction</option>
-                  <option>Landscape Design</option>
-                  <option>Decoration &amp; Furniture</option>
-                  <option>M&amp;E / High Tension</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="contact-message" class="form-label">Message *</label>
-                <textarea required rows="4" maxlength="1000" id="contact-message" name="message" placeholder="Tell us about your project..." class="form-input form-textarea"></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-            </form>
-          </div>
+          <section id="quotation-request" class="contact-form-wrap" aria-labelledby="quotation-heading">
+            <div class="icon-box accent-icon quote-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            </div>
+            <h3 class="contact-heading" id="quotation-heading"><span class="quote-en" lang="en">Quotation Request Form</span><span class="quote-my" lang="my">ဈေးနှုန်းတောင်းခံရန် ဖောင်</span></h3>
+            <p class="form-sub"><span class="quote-en" lang="en">Tell us about your project so we can prepare a quotation for you.</span><span class="quote-my" lang="my">ဈေးနှုန်းတွက်ချက်ပေးနိုင်ဖို့ သင့်စီမံကိန်းအကြောင်း ဖောင်ထဲမှာ ဖြည့်ပေးပါ။</span></p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSelDXAk3p9HNFtS-HblVvUco3tOTsrGV4XO8eL8_22E-ho-hg/viewform" class="btn btn-primary btn-full" target="_blank" rel="noopener" aria-describedby="quotation-hint">
+              <span class="quote-en" lang="en">Open Quotation Form</span><span class="quote-my" lang="my">ဈေးနှုန်းတောင်းခံရန် ဖောင်ဖွင့်ပါ</span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a>
+            <p class="form-sub quote-hint" id="quotation-hint"><span class="quote-en" lang="en">Google Forms opens in a new tab.</span><span class="quote-my" lang="my">Google Forms ကို တက်ဘ်အသစ်မှာ ဖွင့်ပါမယ်။</span></p>
+          </section>
         </div>
       </div>
     </section>
@@ -872,3 +853,4 @@
 
 </body>
 </html>
+
