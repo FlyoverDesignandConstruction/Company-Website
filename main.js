@@ -414,7 +414,6 @@
     excerpt: 'We are proud to announce the successful completion of a 12-story commercial office tower in the heart of Yangon, setting a new benchmark for modern architecture in Myanmar.',
     img: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80',
     alt: 'Modern commercial office tower building exterior in Yangon Myanmar',
-    readTime: '3 min read',
     content: `
       <p>Flyover Design &amp; Construction Co., Ltd. is proud to announce the successful completion of the Thanlwin Commercial Tower — a landmark 12-story office complex situated in the bustling commercial district of downtown Yangon.</p>
       <h4>A New Benchmark for Myanmar Architecture</h4>
@@ -435,14 +434,13 @@
   },
   {
     id: 2,
-    category: 'Design Insights',
+    category: 'Tender News',
     date: 'December 28, 2025',
-    author: 'Aung Thu, Design Lead',
+    author: 'Myanmar Newspaper',
     title: "Sustainable Architecture: Building for Myanmar's Future",
     excerpt: "Explore how Flyover Design & Construction is integrating sustainable building practices, eco-friendly materials, and energy-efficient designs into our latest projects across Myanmar.",
     img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80',
     alt: 'Sustainable green architecture building with eco-friendly design elements',
-    readTime: '5 min read',
     content: `
       <p>Sustainability is no longer an optional add-on for construction projects — it is increasingly a client requirement, a regulatory expectation, and above all, the right thing to do. At Flyover, we have spent the last two years embedding sustainable principles into every phase of our design-build process.</p>
       <h4>Passive Design First</h4>
@@ -468,7 +466,6 @@
     excerpt: "From biophilic design to minimalist aesthetics, discover the top interior design trends our team is incorporating into residential and commercial projects this year.",
     img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80',
     alt: 'Modern interior design with minimalist aesthetics and natural elements',
-    readTime: '4 min read',
     content: `
       <p>Myanmar's interior design landscape is shifting. Clients who once prioritised ornate finishes and heavy wooden furniture are increasingly drawn to cleaner, calmer environments that reflect global sensibilities while remaining rooted in local craft traditions.</p>
       <h4>1. Biophilic Integration</h4>
@@ -490,7 +487,6 @@
     excerpt: "A behind-the-scenes look at our award-winning Heritage Hotel Renovation project in Mandalay — blending historical preservation with contemporary comfort and functionality.",
     img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80',
     alt: 'Heritage hotel renovation project showing historical architecture with modern updates',
-    readTime: '6 min read',
     content: `
       <p>When the owners of a colonial-era guesthouse in Mandalay approached Flyover with a brief to "make it feel like now without losing what it is," we knew we were in for one of the most demanding — and rewarding — projects of recent years. The result, completed in September 2025, has since won a regional Heritage Conservation Award.</p>
       <h4>The Challenge</h4>
@@ -516,7 +512,6 @@
     excerpt: "Building your dream home is one of the most significant investments you will make. Here are the key factors to consider when selecting an architectural and construction partner.",
     img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80',
     alt: 'Architectural blueprints and design plans for residential home construction',
-    readTime: '7 min read',
     content: `
       <p>Choosing an architect and builder for your home is one of the most consequential decisions you will make. The right partner will translate your vision into a home that fits your life; the wrong one can mean years of frustration and budget overruns. Here is what to look for.</p>
       <h4>1. Portfolio Fit, Not Just Portfolio Size</h4>
@@ -540,7 +535,6 @@
     excerpt: "We are excited to announce the opening of our third regional office in Mandalay, strengthening our ability to serve clients across Upper Myanmar with the same excellence and dedication.",
     img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80',
     alt: 'Modern office space interior of Flyover new Mandalay regional office',
-    readTime: '3 min read',
     content: `
       <p>Flyover Design &amp; Construction Co., Ltd. is pleased to announce the opening of our Mandalay Regional Office, marking our third permanent location following our headquarters in Naypyidaw and our Yangon studio.</p>
       <h4>Why Mandalay?</h4>
@@ -555,7 +549,7 @@
 
 const categoryColors = {
   'Company News':      'linear-gradient(135deg,#0071bc,#1a3a7e)',
-  'Design Insights':   'linear-gradient(135deg,#D4AF37,#b8941f)',
+  'Tender News':   'linear-gradient(135deg,#D4AF37,#b8941f)',
   'Industry Update':   'linear-gradient(135deg,#06b6d4,#0891b2)',
   'Project Spotlight': 'linear-gradient(135deg,#7c3aed,#5b21b6)',
   'Tips & Guides':     'linear-gradient(135deg,#059669,#047857)'
