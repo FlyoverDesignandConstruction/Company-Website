@@ -304,14 +304,6 @@
     });
   });
 
-  // ── SERVICE CARD "LEARN MORE" INJECTION ────────────────────
-  document.querySelectorAll(".service-img").forEach((imgWrap) => {
-    const lm = document.createElement("span");
-    lm.className = "service-learn-more";
-    lm.innerHTML = `View Service <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
-    imgWrap.appendChild(lm);
-  });
-
   // CLIENT LOGO REVEAL + SUBTLE HOVER TILT
   const clientCards = document.querySelectorAll(".client-card");
   if (clientCards.length) {
