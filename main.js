@@ -219,7 +219,7 @@
 
   // ── SCROLL-REVEAL (fade + stagger) ─────────────────────────
   const revealTargets = document.querySelectorAll(
-    ".process-card, .service-card, .project-card, .mission-card, .why-item, .reveal"
+    ".process-card, .project-card, .mission-card, .why-item, .reveal"
   );
 
   revealTargets.forEach((el) => {
