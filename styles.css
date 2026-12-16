@@ -1532,6 +1532,16 @@ body.modal-open { overflow: hidden; }
   .nav-link { font-size: 0.8rem; }
   .language-option { padding: 0.34rem 0.48rem; }
   .site-header .header-inner > .btn { padding: 0.5rem 0.8rem; }
+
+   /* ── TABLET NAV ───────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .header-inner { gap: 0.65rem; }
+  .site-logo { height: 5rem; }
+  .main-nav { gap: 1rem; }
+  .nav-link { font-size: 0.8rem; }
+  .language-option { padding: 0.34rem 0.48rem; }
+  .site-header .header-inner > .btn { padding: 0.5rem 0.8rem; }
+   
 }
 @media (max-width: 768px) {
   .header-inner { gap: 0.5rem; }
