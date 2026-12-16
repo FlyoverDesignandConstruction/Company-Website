@@ -429,8 +429,8 @@
     category: 'Tender News',
     date: 'December 28, 2025',
     author: 'Myanmar Newspaper',
-    title: "Sustainable Architecture: Building for Myanmar's Future",
-    excerpt: "Explore how Flyover Design & Construction is integrating sustainable building practices, eco-friendly materials, and energy-efficient designs into our latest projects across Myanmar.",
+    title: "Latest construction tender announcements for Yangon and Nay Pyi Taw",
+    excerpt: "Latest construction tender announcements, bidding opportunities, and submission updates.",
     img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80',
     alt: 'Sustainable green architecture building with eco-friendly design elements',
     content: `
