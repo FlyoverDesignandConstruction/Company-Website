@@ -98,7 +98,6 @@
     "News & Blog": "သတင်းနှင့် ဘလော့ဂ်",
     "News and Blog": "သတင်းနှင့် ဘလော့ဂ်",
     "Tender News": "တင်ဒါသတင်း",
-    "December 28, 2025": "၂၀၂၅ ခုနှစ်၊ ဒီဇင်ဘာ ၂၈ ရက်",
     "Latest construction tender announcements for Yangon and Nay Pyi Taw": "ရန်ကုန်နှင့် နေပြည်တော်အတွက် နောက်ဆုံးရ ဆောက်လုပ်ရေးတင်ဒါကြေညာချက်များ",
     "Latest construction tender announcements, bidding opportunities, and submission updates.": "ဆောက်လုပ်ရေးလုပ်ငန်းဆိုင်ရာ တင်ဒါကြေညာချက်အသစ်များ၊ လေလံတင်ယှဉ်ပြိုင်ခွင့် အခွင့်အလမ်းများနှင့် တင်ဒါတင်သွင်းမှုဆိုင်ရာ နောက်ဆုံးအခြေအနေများ။",
     "Stay informed with the latest news, project spotlights, design insights, government news, and industry updates from Flyover Design & Construction.": "Flyover Design & Construction မှ နောက်ဆုံးရသတင်းများ၊ စီမံကိန်းမိတ်ဆက်ချက်များ၊ ဒီဇိုင်းအမြင်များ၊ အစိုးရသတင်းများနှင့် လုပ်ငန်းနယ်ပယ်ဆိုင်ရာ သတင်းများကို ဖတ်ရှုနိုင်ပါသည်။",
