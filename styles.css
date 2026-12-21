@@ -940,11 +940,21 @@ body.modal-open { overflow: hidden; }
   cursor: pointer;
   box-shadow: var(--shadow-md);
 }
-.project-card img {
+.project-card > img:not(.project-category-icon) {
   width: 100%; height: 100%; object-fit: cover;
   transition: transform 0.55s ease;
 }
-.project-card:hover img { transform: scale(1.08); }
+.project-card:hover > img:not(.project-category-icon) { transform: scale(1.08); }
+.project-card .project-category-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+}
 .project-card.hidden { display: none; }
 .project-overlay {
   position: absolute;

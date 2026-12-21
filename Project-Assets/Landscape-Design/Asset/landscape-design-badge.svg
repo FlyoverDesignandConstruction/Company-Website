@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Landscape Design">
+  <title>Landscape Design</title>
+  <defs>
+    <linearGradient id="fdc-landscape-design-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#E8F0FF"/>
+      <stop offset="1" stop-color="#DCE8FB"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14.4" fill="url(#fdc-landscape-design-bg)"/>
+  <g transform="translate(12 12)" fill="none" stroke="#1A4AAA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 12.5a3.5 3.5 0 0 1-2-6.37 4 4 0 0 1 8 0A3.5 3.5 0 0 1 10 12.5Z"/>
+    <circle cx="19" cy="5.5" r="2.75"/>
+    <path d="M8 9v7.5M2 17.5q6-2 12 0C18 19 14 20.5 10 22M14 17.5q1.5-4 8-4"/>
+  </g>
+</svg>

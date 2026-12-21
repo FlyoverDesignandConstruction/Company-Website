@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A4AAA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Landscape Design">
+  <title>Landscape Design</title>
+  <path d="M6 12.5a3.5 3.5 0 0 1-2-6.37 4 4 0 0 1 8 0A3.5 3.5 0 0 1 10 12.5Z"/>
+  <circle cx="19" cy="5.5" r="2.75"/>
+  <path d="M8 9v7.5M2 17.5q6-2 12 0C18 19 14 20.5 10 22M14 17.5q1.5-4 8-4"/>
+</svg>

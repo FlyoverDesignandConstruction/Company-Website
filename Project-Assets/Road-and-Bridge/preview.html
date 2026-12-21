@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyover | Road and Bridge Construction</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; min-height: 100svh; padding: 24px 12px; display: grid; place-items: center; background: #f3f5fa; font-family: Inter, system-ui, sans-serif }
+  .service-card { background: #fff; border: 1px solid #e5e9f2; width: min(290px,100%); overflow: hidden; border-radius: 24px; box-shadow: 0 1px 3px #00000014, 0 1px 2px #0000000a }
+  .service-img { height: 200px; overflow: hidden }
+  .service-img img { display: block; width: 100%; height: 100%; object-fit: cover }
+  .service-body { padding: 24px }
+  .icon-box { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg,#e8f0ff,#dce8fb); color: #1a4aaa; margin-bottom: 16px }
+  .card-title { font: 700 15px/1.15 Montserrat, system-ui, sans-serif; color: #151828; margin: 0 0 8px }
+  .card-desc { font-size: 12.8px; line-height: 1.7; color: #5d6278; margin: 0 }
+  @media (max-width: 480px) { .service-card { width: min(100%,390px) } }
+</style>
+</head>
+<body>
+<!-- Copy the service-card element below into the existing Services section. -->
+<div class="service-card">
+  <div class="service-img">
+    <img src="Asset/service-road-bridge.webp" width="704" height="512"
+         alt="A yellow road roller compacting fresh asphalt on a curving concrete bridge over a river" loading="lazy">
+  </div>
+  <div class="service-body">
+    <div class="icon-box accent-icon sm" aria-hidden="true">
+      <img src="Asset/road-bridge.svg" width="20" height="20" alt="">
+    </div>
+    <h3 class="card-title sm">Road and Bridge Construction</h3>
+    <p class="card-desc sm">Large-scale road and bridge construction services with experienced engineers, strict safety standards, and quality assurance.</p>
+  </div>
+</div>
+</body>
+</html>

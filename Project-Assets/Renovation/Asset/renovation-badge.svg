@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 48 48" role="img" aria-label="Renovation, Remodeling, Refurbishment and Retrofitting">
+  <title>Renovation, Remodeling, Refurbishment and Retrofitting</title>
+  <defs>
+    <linearGradient id="fdc-renovation-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#E8F0FF"/>
+      <stop offset="1" stop-color="#DCE8FB"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14.4" fill="url(#fdc-renovation-bg)"/>
+  <g transform="translate(12 12)" fill="none" stroke="#1A4AAA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 9.5 11 2l5.5 4.58M4 7.83V19a2 2 0 0 0 2 2h2.5"/>
+    <path d="m8.5 21 5-5a4.5 4.5 0 0 1 5.5-5.5l-2.75 2.75 3.25 3.25 2.75-2.75a4.5 4.5 0 0 1-5.5 5.5L14 22"/>
+  </g>
+</svg>
