@@ -48,9 +48,14 @@
       }
     });
     document.addEventListener("click", (event) => {
-      if (!header.contains(event.target)) setMenu(false);
+      if (!header || !header.contains(event.target)) setMenu(false);
     });
-    window.matchMedia("(max-width: 768px)").addEventListener("change", () => setMenu(false));
+    const mobileNavQuery = window.matchMedia("(max-width: 768px)");
+    if (typeof mobileNavQuery.addEventListener === "function") {
+      mobileNavQuery.addEventListener("change", () => setMenu(false));
+    } else {
+      mobileNavQuery.addListener(() => setMenu(false));
+    }
   }
 
   // ── PROJECT FILTER ─────────────────────────────────────────
@@ -179,13 +184,21 @@
     }
   }
   window.addEventListener("scroll", parallax, { passive: true });
-  reducedMotion.addEventListener("change", parallax);
+  if (typeof reducedMotion.addEventListener === "function") {
+    reducedMotion.addEventListener("change", parallax);
+  } else {
+    reducedMotion.addListener(parallax);
+  }
   parallax();
 
   // ── COUNT-UP ANIMATION ─────────────────────────────────────
   function animateCountUp(el) {
     const target = parseFloat(el.getAttribute("data-count"));
     const suffix = el.getAttribute("data-suffix") || "";
+    if (reducedMotion.matches) {
+      el.textContent = target + suffix;
+      return;
+    }
     const duration = 1800;
     const start    = performance.now();
 
@@ -203,44 +216,54 @@
 
   const statNums = document.querySelectorAll(".stat-num[data-count]");
   let statsDone  = false;
-
-  const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && !statsDone) {
-        statsDone = true;
-        statNums.forEach((el) => animateCountUp(el));
-        statsObserver.disconnect();
-      }
-    });
-  }, { threshold: 0.5 });
-
   const statsRow = document.querySelector(".stats-row");
-  if (statsRow) statsObserver.observe(statsRow);
+  if (statsRow && "IntersectionObserver" in window) {
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !statsDone) {
+          statsDone = true;
+          statNums.forEach((el) => animateCountUp(el));
+          statsObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    statsObserver.observe(statsRow);
+  } else if (statsRow) {
+    statsDone = true;
+    statNums.forEach((el) => animateCountUp(el));
+  }
 
   // ── SCROLL-REVEAL (fade + stagger) ─────────────────────────
   const revealTargets = document.querySelectorAll(
     ".process-card, .project-card, .mission-card, .why-item, .reveal"
   );
 
-  revealTargets.forEach((el) => {
-    el.style.opacity   = "0";
-    el.style.transform = "translateY(22px)";
-    el.style.transition = "opacity 0.55s ease, transform 0.55s ease";
-  });
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.style.opacity   = "1";
-          entry.target.style.transform = "translateY(0)";
-        }, (i % 6) * 75);
-        revealObserver.unobserve(entry.target);
-      }
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+    revealTargets.forEach((el) => {
+      el.style.opacity = "1";
+      el.style.transform = "none";
     });
-  }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+  } else {
+    revealTargets.forEach((el) => {
+      el.style.opacity   = "0";
+      el.style.transform = "translateY(22px)";
+      el.style.transition = "opacity 0.55s ease, transform 0.55s ease";
+    });
 
-  revealTargets.forEach((el) => revealObserver.observe(el));
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.style.opacity   = "1";
+            entry.target.style.transform = "translateY(0)";
+          }, (i % 6) * 75);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  }
 
   // ── ACTIVE NAV LINK ON SCROLL (FIXED) ──────────────────────
   // Uses scroll position + section offsets for reliable highlighting
@@ -539,6 +562,11 @@
   }
 ];
 
+function getArticleReadTime(article) {
+  const words = article.content.replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.ceil(words / 200))} min read`;
+}
+
 const categoryColors = {
   'Company News':      'linear-gradient(135deg,#0071bc,#1a3a7e)',
   'Tender News':   'linear-gradient(135deg,#D4AF37,#b8941f)',
@@ -567,7 +595,7 @@ if (grid) {
       <div class="post-body">
         <div class="meta-row">
           <span class="badge" style="background:${bg};">${item.category}</span>
-          <span class="read-time">${item.readTime}</span>
+          <span class="read-time">${item.readTime || getArticleReadTime(item)}</span>
         </div>
         <h3 class="card-title-sm">${item.title}</h3>
         <p class="card-excerpt-sm">${item.excerpt}</p>
@@ -606,7 +634,7 @@ if (grid) {
     modalImg.alt               = post.alt;
     modalBadge.textContent     = post.category;
     modalBadge.style.background = bg;
-    modalReadTime.textContent  = post.readTime;
+    modalReadTime.textContent  = post.readTime || getArticleReadTime(post);
     modalTitle.textContent     = post.title;
     modalDate.textContent      = post.date;
     modalAuthor.textContent    = post.author;
@@ -668,12 +696,25 @@ if (grid) {
 
   // Copy link button
   if (copyLinkBtn) {
-    copyLinkBtn.addEventListener('click', function () {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const orig = copyLinkBtn.innerHTML;
+    const originalMarkup = copyLinkBtn.innerHTML;
+    const originalTitle = copyLinkBtn.title || "Copy link";
+    copyLinkBtn.setAttribute("aria-label", originalTitle);
+    copyLinkBtn.addEventListener('click', async function () {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
         copyLinkBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-        setTimeout(() => { copyLinkBtn.innerHTML = orig; }, 1800);
-      });
+        copyLinkBtn.title = "Link copied";
+        copyLinkBtn.setAttribute("aria-label", "Link copied");
+      } catch (error) {
+        console.error("Could not copy the article link.", error);
+        copyLinkBtn.title = "Copy unavailable; copy the URL from the address bar";
+        copyLinkBtn.setAttribute("aria-label", copyLinkBtn.title);
+      }
+      setTimeout(() => {
+        copyLinkBtn.innerHTML = originalMarkup;
+        copyLinkBtn.title = originalTitle;
+        copyLinkBtn.setAttribute("aria-label", originalTitle);
+      }, 1800);
     });
   }
 })();

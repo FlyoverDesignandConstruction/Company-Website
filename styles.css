@@ -417,7 +417,7 @@ em.accent-italic { color: #0071bc; font-style: normal; }
   transition: transform 0.2s;
 }
 .logo-link:hover { transform: scale(1.03); }
-.site-logo { display: block; height: 13rem; width: auto; object-fit: contain; }
+.site-logo { display: block; height: 3.25rem; width: auto; object-fit: contain; }
 .main-nav { display: flex; align-items: center; gap: 2.25rem; }
 .language-switch {
   display: inline-flex;
@@ -1537,25 +1537,15 @@ body.modal-open { overflow: hidden; }
 /* ── MOBILE NAV ───────────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .header-inner { gap: 0.65rem; }
-  .site-logo { height: 3.25rem; }
+  .site-logo { height: 3rem; }
   .main-nav { gap: 1rem; }
   .nav-link { font-size: 0.8rem; }
   .language-option { padding: 0.34rem 0.48rem; }
   .site-header .header-inner > .btn { padding: 0.5rem 0.8rem; }
-
-   /* ── TABLET NAV ───────────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .header-inner { gap: 0.65rem; }
-  .site-logo { height: 5rem; }
-  .main-nav { gap: 1rem; }
-  .nav-link { font-size: 0.8rem; }
-  .language-option { padding: 0.34rem 0.48rem; }
-  .site-header .header-inner > .btn { padding: 0.5rem 0.8rem; }
-   
 }
 @media (max-width: 768px) {
   .header-inner { gap: 0.5rem; }
-  .site-logo { height: 13rem; }
+  .site-logo { height: 2.75rem; }
   .site-header .header-inner > .btn { display: none; }
   .language-switch { margin-left: auto; }
   .language-option { padding: 0.34rem 0.48rem; }
@@ -2182,6 +2172,16 @@ html[lang="my"] .section-title {
   .overview-img-wrap::before { right:0; max-width:100%; font-size:clamp(3rem,11vw,4rem); }
 }
 @media (max-width:360px) {
-  .site-logo { height:10.5rem; }
+  .site-logo { height:2.5rem; }
   .overview-img-wrap::before { font-size:3.2rem; right:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
