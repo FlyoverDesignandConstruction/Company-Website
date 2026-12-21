@@ -16,6 +16,29 @@
   <link rel="stylesheet" href="./montserrat.css" />
   <link rel="stylesheet" href="./pyidaungsu.css" />
   <style>
+    /* Crop the transparent canvas around the existing Flyover wordmark. */
+    .site-header .logo-link {
+      position: relative;
+      flex: 0 0 auto;
+      width: 6.5rem;
+      height: 3.15rem;
+      overflow: hidden;
+    }
+    .site-header .logo-link > .site-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 159%;
+      max-width: none;
+      height: auto;
+      transform: translate(-50%, -50%);
+    }
+    @media (max-width: 1024px) {
+      .site-header .logo-link { width: 5.5rem; }
+    }
+    @media (max-width: 768px) {
+      .site-header .logo-link { width: clamp(6rem, 29vw, 7rem); }
+    }
     #quotation-request { align-self: start; scroll-margin-top: 7rem; }
     #quotation-request .quote-icon { margin-bottom: 1rem; }
     #quotation-request .quote-hint { margin: .75rem 0 0; text-align: center; }
